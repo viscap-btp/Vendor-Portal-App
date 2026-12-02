@@ -1,0 +1,65 @@
+/* Vendor Document Collection: light, sky-blue look on sap_horizon. No dark backgrounds. */
+
+.vdPage .sapMPageEnableScrolling,
+.vdPage > section { background: #f5f9fd; }
+
+.vdContent { padding: 1rem; box-sizing: border-box; }
+
+/* hero strip on the dashboard */
+.vdHero { background: linear-gradient(135deg, #e3f2fd 0%, #f4faff 60%, #ffffff 100%); border: 1px solid #d3e8fa; border-radius: .9rem; padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
+.vdHeroTitle { font-size: 1.4rem; font-weight: 700; color: #12456f; display: block; }
+.vdHeroText { color: #46627c; margin-top: .25rem; display: block; }
+
+/* cards */
+.vdCard { background: #fff; border: 1px solid #dfeaf4; border-radius: .9rem; padding: 1rem 1.1rem; box-sizing: border-box; height: 100%; }
+.vdCardTitle { font-weight: 700; font-size: 1rem; color: #12456f; display: block; margin-bottom: .75rem; }
+
+/* dashboard layout */
+.vdTiles { gap: 1rem; margin-bottom: 1rem; }
+.vdTile.sapMGT { margin: 0; }
+.vdGrid { display: grid; gap: 1rem; margin-bottom: 1rem; }
+.vdGrid3 { grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
+.vdGrid2 { grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr)); }
+.vdGrid > .vdCard { min-width: 0; height: auto; }
+
+/* charts */
+.vdChart { width: 100%; }
+.vdChartEmpty { color: #6b8299; padding: 2rem 0; text-align: center; }
+.vdDonut { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+.vdDonutTotal { font-size: 28px; font-weight: 700; fill: #12456f; }
+.vdDonutLabel { font-size: 11px; fill: #6b8299; }
+.vdLegend { display: flex; flex-direction: column; gap: .4rem; font-size: .875rem; color: #32363a; min-width: 9rem; flex: 1 1 9rem; }
+.vdLegendItem { display: flex; align-items: center; gap: .45rem; }
+.vdLegendDot { width: .7rem; height: .7rem; border-radius: 50%; flex: 0 0 auto; }
+.vdLegendLabel { flex: 1 1 auto; }
+.vdLegendPct { color: #6b8299; width: 2.5rem; text-align: right; font-size: .8125rem; }
+.vdBarRow { display: grid; grid-template-columns: minmax(6rem, 42%) 1fr 2rem; align-items: center; gap: .6rem; margin: .5rem 0; font-size: .875rem; }
+.vdBarLabel { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #32363a; }
+.vdBarTrack { background: #edf3f9; height: .8rem; border-radius: .4rem; overflow: hidden; }
+.vdBarFill { height: 100%; border-radius: .4rem; }
+.vdBarValue { text-align: right; font-weight: 600; color: #12456f; }
+
+/* vendor header and checklist */
+.vdVendorHead { background: #fff; border: 1px solid #dfeaf4; border-radius: .9rem; padding: 1rem 1.1rem; margin-bottom: 1rem; }
+.vdVendorName { font-size: 1.25rem; font-weight: 700; color: #12456f; }
+.vdFacts { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .6rem 2rem; margin-top: .75rem; }
+.vdFact { min-width: 0; }
+.vdFactLabel { color: #6b8299; font-size: .75rem; display: block; }
+.vdSectionTitle { margin: .25rem 0 .6rem 0; }
+.vdChecklist { gap: .75rem; margin-bottom: 1rem; }
+.vdCheck { background: #fff; border: 1px solid #dfeaf4; border-left: .3rem solid #9fb3c8; border-radius: .7rem; padding: .7rem .9rem; width: 15.5rem; box-sizing: border-box; }
+.vdCheck[data-state="Success"] { border-left-color: #1f9d6b; }
+.vdCheck[data-state="Information"] { border-left-color: #2f9be6; }
+.vdCheck[data-state="Warning"] { border-left-color: #e8a317; }
+.vdCheck[data-state="Error"] { border-left-color: #d64545; }
+.vdCheckName { font-weight: 600; color: #1d2d3e; display: block; }
+.vdCheckTag { color: #6b8299; font-size: .75rem; display: block; margin-bottom: .35rem; }
+
+.vdTableCard { background: #fff; border: 1px solid #dfeaf4; border-radius: .9rem; overflow: hidden; }
+
+/* file preview dialog */
+.vdPreview, .vdPreview iframe { width: 100%; height: 100%; border: 0; display: block; }
+.vdPreviewImage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #f5f9fd; overflow: auto; }
+.vdPreviewImage img { max-width: 100%; max-height: 100%; }
+
+.vdMuted { color: #6b8299; }

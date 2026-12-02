@@ -1,0 +1,31 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form">
+  <Dialog id="docTypeDialog" title="{dlg>/title}" contentWidth="32rem" draggable="true" busy="{dlg>/busy}" busyIndicatorDelay="0">
+    <content>
+      <f:SimpleForm editable="true" layout="ResponsiveGridLayout"
+        labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false"
+        emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+        columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+        <Label text="{i18n>typeCode}" required="true"/>
+        <Input id="typeCodeInput" value="{dlg>/data/code}" maxLength="20" editable="{= !${dlg>/isEdit} }"
+          valueState="{= ${dlg>/state/code} ? 'Error' : 'None' }" valueStateText="{dlg>/state/code}"/>
+        <Label text="{i18n>typeName}" required="true"/>
+        <Input id="typeNameInput" value="{dlg>/data/name}" maxLength="100"
+          valueState="{= ${dlg>/state/name} ? 'Error' : 'None' }" valueStateText="{dlg>/state/name}"/>
+        <Label text="{i18n>description}"/>
+        <TextArea value="{dlg>/data/description}" rows="2" maxLength="255" width="100%"/>
+        <Label text="{i18n>mandatory}"/>
+        <Switch state="{dlg>/data/mandatory}" customTextOn="{i18n>yes}" customTextOff="{i18n>no}"/>
+        <Label text="{i18n>expiryRequired}"/>
+        <Switch state="{dlg>/data/expiryRequired}" customTextOn="{i18n>yes}" customTextOff="{i18n>no}"/>
+        <Label text="{i18n>active}"/>
+        <Switch state="{dlg>/data/active}" customTextOn="{i18n>yes}" customTextOff="{i18n>no}"/>
+      </f:SimpleForm>
+    </content>
+    <beginButton>
+      <Button id="typeSaveButton" text="{i18n>save}" type="Emphasized" press=".onTypeSave"/>
+    </beginButton>
+    <endButton>
+      <Button text="{i18n>cancel}" press=".onTypeCancel"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,61 @@
+<mvc:View controllerName="vendordocs.controller.Vendors"
+  xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core" displayBlock="true" height="100%">
+  <Page id="vendorsPage" showHeader="false" class="vdPage">
+    <content>
+      <VBox class="vdContent">
+        <VBox class="vdTableCard">
+          <Table id="vendorsTable" contextualWidth="Auto" popinLayout="GridSmall" items="{view>/items}" busy="{view>/busy}" busyIndicatorDelay="300" sticky="ColumnHeaders,HeaderToolbar"
+            noDataText="{i18n>noVendors}" growing="true" growingThreshold="50" growingScrollToLoad="true">
+            <headerToolbar>
+              <OverflowToolbar>
+                <Title text="{view>/title}" level="H2"/>
+                <ToolbarSpacer/>
+                <SearchField id="vendorSearch" width="16rem" placeholder="{i18n>searchVendors}" value="{view>/search}" search=".onSearch" liveChange=".onLiveSearch"/>
+                <Select id="vendorStatusFilter" selectedKey="{view>/status}" change=".onFilterChange" tooltip="{i18n>status}">
+                  <core:Item key="" text="{i18n>allStatuses}"/>
+                  <core:Item key="Active" text="{i18n>active}"/>
+                  <core:Item key="Inactive" text="{i18n>inactive}"/>
+                </Select>
+                <Button id="syncButton" text="{i18n>syncFromS4}" icon="sap-icon://synchronize" press=".onSyncOpen" visible="{app>/isAdmin}"/>
+                <Button id="addVendorButton" text="{i18n>addVendor}" icon="sap-icon://add" type="Emphasized" press=".onAddVendor" visible="false"/>
+                <Button icon="sap-icon://refresh" tooltip="{i18n>refresh}" press=".reload"/>
+              </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+              <Column><Text text="{i18n>vendor}"/></Column>
+              <Column minScreenWidth="Tablet" demandPopin="true" width="9rem"><Text text="{i18n>city}"/></Column>
+              <Column minScreenWidth="Desktop" demandPopin="true" width="11rem"><Text text="{i18n>gstin}"/></Column>
+              <Column minScreenWidth="Tablet" demandPopin="true" width="10rem"><Text text="{i18n>mandatoryDocuments}"/></Column>
+              <Column minScreenWidth="Tablet" demandPopin="true" hAlign="End" width="5.5rem"><Text text="{i18n>documents}"/></Column>
+              <Column minScreenWidth="Desktop" demandPopin="true" width="7rem"><Text text="{i18n>source}"/></Column>
+              <Column minScreenWidth="Tablet" demandPopin="true" width="6rem"><Text text="{i18n>status}"/></Column>
+              <Column hAlign="End" width="5.5rem" visible="{app>/isAdmin}"><Text text=""/></Column>
+            </columns>
+            <items>
+              <ColumnListItem type="Navigation" press=".onVendorPress">
+                <cells>
+                  <ObjectIdentifier title="{view>name}" text="{view>vendorCode}"/>
+                  <Text text="{parts: ['view>city', 'view>country'], formatter: '.formatCity'}"/>
+                  <Text text="{view>gstin}" wrapping="false"/>
+                  <ProgressIndicator
+                    percentValue="{parts: ['view>mandatoryDone', 'view>mandatoryTotal'], formatter: '.formatter.compliancePercent'}"
+                    displayValue="{parts: ['view>mandatoryDone', 'view>mandatoryTotal'], formatter: '.formatter.complianceText'}"
+                    state="{parts: ['view>mandatoryDone', 'view>mandatoryTotal'], formatter: '.formatter.complianceState'}"
+                    displayOnly="true" width="100%"/>
+                  <ObjectNumber number="{view>documentCount}"/>
+                  <Text text="{path: 'view>source', formatter: '.formatter.sourceText'}"/>
+                  <ObjectStatus text="{= ${view>status} === 'Active' ? ${i18n>active} : ${i18n>inactive} }"
+                    state="{path: 'view>status', formatter: '.formatter.vendorStatusState'}"/>
+                  <HBox justifyContent="End">
+                    <Button icon="sap-icon://edit" type="Transparent" tooltip="{i18n>edit}" press=".onEditVendor"/>
+                    <Button icon="sap-icon://delete" type="Transparent" tooltip="{i18n>delete}" press=".onDeleteVendor"/>
+                  </HBox>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </VBox>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

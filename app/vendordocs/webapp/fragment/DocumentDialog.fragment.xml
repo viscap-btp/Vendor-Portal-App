@@ -1,0 +1,51 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns:u="sap.ui.unified">
+  <Dialog id="documentDialog" title="{dlg>/title}" contentWidth="36rem" draggable="true" busy="{dlg>/busy}" busyIndicatorDelay="0">
+    <content>
+      <f:SimpleForm editable="true" layout="ResponsiveGridLayout"
+        labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false"
+        emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+        columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+        <Label text="{i18n>vendor}" required="{dlg>/pickVendor}"/>
+        <ComboBox id="docVendorCombo" visible="{dlg>/pickVendor}" items="{dlg>/vendors}" selectedKey="{dlg>/vendorCode}"
+          showSecondaryValues="true" placeholder="{i18n>chooseVendor}"
+          valueState="{= ${dlg>/state/vendor} ? 'Error' : 'None' }" valueStateText="{dlg>/state/vendor}">
+          <core:ListItem key="{dlg>vendorCode}" text="{dlg>name}" additionalText="{dlg>vendorCode}"/>
+        </ComboBox>
+        <Text text="{dlg>/vendorName} ({dlg>/vendorCode})" visible="{= !${dlg>/pickVendor} }"/>
+
+        <Label text="{i18n>documentType}" required="true"/>
+        <Select id="docTypeSelect" items="{dlg>/types}" selectedKey="{dlg>/docType_code}" forceSelection="false" change=".onDocTypeChange"
+          valueState="{= ${dlg>/state/docType} ? 'Error' : 'None' }" valueStateText="{dlg>/state/docType}">
+          <core:Item key="{dlg>code}" text="{dlg>name}"/>
+        </Select>
+
+        <Label text="{i18n>documentNumber}"/>
+        <Input id="docNumberInput" value="{dlg>/documentNumber}" maxLength="60"/>
+
+        <Label text="{i18n>issueDate}"/>
+        <DatePicker id="docIssueDate" value="{dlg>/issueDate}" valueFormat="yyyy-MM-dd" displayFormat="medium"/>
+
+        <Label text="{i18n>expiryDate}" required="{dlg>/expiryRequired}"/>
+        <DatePicker id="docExpiryDate" value="{dlg>/expiryDate}" valueFormat="yyyy-MM-dd" displayFormat="medium"
+          valueState="{= ${dlg>/state/expiry} ? 'Error' : 'None' }" valueStateText="{dlg>/state/expiry}"/>
+
+        <Label text="{i18n>remarks}"/>
+        <TextArea value="{dlg>/remarks}" rows="2" maxLength="500" width="100%"/>
+
+        <Label text="{i18n>file}"/>
+        <VBox>
+          <Text text="{dlg>/currentFile}" visible="{= !!${dlg>/currentFile} }" class="sapUiTinyMarginBottom"/>
+          <u:FileUploader id="docFileUploader" width="100%" buttonText="{i18n>browse}" placeholder="{i18n>chooseFile}"
+            change=".onDocFileChange" typeMissmatch=".onDocFileTypeMismatch" fileSizeExceed=".onDocFileSizeExceed"/>
+          <Text text="{dlg>/fileHint}" class="vdMuted sapUiTinyMarginTop"/>
+        </VBox>
+      </f:SimpleForm>
+    </content>
+    <beginButton>
+      <Button id="docSaveButton" text="{i18n>save}" type="Emphasized" press=".onDocSave"/>
+    </beginButton>
+    <endButton>
+      <Button text="{i18n>cancel}" press=".onDocCancel"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

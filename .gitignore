@@ -1,0 +1,11 @@
+node_modules/
+gen/
+mta_archives/
+*.mtar
+*.sqlite
+*.sqlite-*
+app/vendordocs/dist/
+resources/
+.env
+default-env.json
+.cdsrc-private.json

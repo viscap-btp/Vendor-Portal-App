@@ -1,0 +1,26 @@
+# Production build for the SAP BTP HTML5 Application Repository:
+#   npm run build:cf  ->  dist/vendordocs.zip  (picked up by the vendordocs-app-content module in mta.yaml)
+specVersion: "3.0"
+metadata:
+  name: vendordocs
+type: application
+framework:
+  name: SAPUI5         # build only; at runtime SAPUI5 is loaded from the SAPUI5 CDN (see webapp/index.html)
+  version: "1.120.51"
+  libraries:
+    - name: sap.m
+    - name: sap.f
+    - name: sap.tnt
+    - name: sap.ui.core
+    - name: sap.ui.layout
+    - name: sap.ui.unified
+builder:
+  resources:
+    excludes:
+      - "/test/**"
+      - "/localService/**"
+  customTasks:
+    - name: ui5-task-zipper
+      afterTask: generateCachebusterInfo
+      configuration:
+        archiveName: vendordocs      # webapp/xs-app.json is part of the build output already

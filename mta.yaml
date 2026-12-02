@@ -1,0 +1,177 @@
+_schema-version: "3.1"
+ID: vendor-docs
+version: 1.0.0
+description: Vendor Document Collection - CAP backend + SAPUI5 app in the HTML5 Application Repository
+parameters:
+  enable-parallel-deployments: true
+  deploy_mode: html5-repo
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+
+modules:
+  # ------------------------------------------------------------------ backend (CAP Node.js)
+  - name: vendordocs-srv
+    type: nodejs
+    path: gen/srv
+    deployed-after:
+      - vendordocs-db-deployer        # tables must exist before the first-start data is written
+    parameters:
+      buildpack: nodejs_buildpack
+      memory: 512M
+      disk-quota: 1024M
+    build-parameters:
+      builder: npm
+    properties:
+      DEMO_DATA: "false"              # demo vendors on an empty database; set to "false" for a productive system
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: vendordocs-db
+      - name: vendordocs-uaa
+      - name: vendordocs-destination-service   # reads the S/4HANA destination for the supplier import
+
+  # ------------------------------------------------------------------ database (HANA Cloud HDI)
+  - name: vendordocs-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: vendordocs-db
+
+  # ------------------------------------------------------------------ UI build -> vendordocs.zip
+  - name: vendordocs
+    type: html5
+    path: app/vendordocs
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:cf
+      supported-platforms: []
+
+  # ------------------------------------------------------------------ upload UI into the HTML5 Application Repository
+  - name: vendordocs-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: vendordocs-html5-repo-host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - name: vendordocs
+          artifacts:
+            - vendordocs.zip
+          target-path: resources/
+
+  # ------------------------------------------------------------------ destinations for the managed approuter / SAP Build Work Zone
+  - name: vendordocs-destination-content
+    type: com.sap.application.content
+    requires:
+      - name: vendordocs-destination-service
+        parameters:
+          content-target: true
+      - name: vendordocs-html5-repo-host
+        parameters:
+          service-key:
+            name: vendordocs-html5-repo-host-key
+      - name: vendordocs-uaa
+        parameters:
+          service-key:
+            name: vendordocs-uaa-key
+    parameters:
+      content:
+        instance:
+          destinations:
+            - Name: vendordocs_html_repo_host
+              ServiceInstanceName: vendordocs-html5-repo-host
+              ServiceKeyName: vendordocs-html5-repo-host-key
+              sap.cloud.service: vendordocs
+            - Name: vendordocs_uaa
+              Authentication: OAuth2UserTokenExchange
+              ServiceInstanceName: vendordocs-uaa
+              ServiceKeyName: vendordocs-uaa-key
+              sap.cloud.service: vendordocs
+          existing_destinations_policy: update
+    build-parameters:
+      no-source: true
+
+  # ------------------------------------------------------------------ standalone approuter (login + stable URL)
+  - name: vendordocs-approuter
+    type: approuter.nodejs
+    path: approuter
+    parameters:
+      memory: 256M
+      disk-quota: 512M
+      keep-existing-routes: true
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api
+          url: ~{srv-url}
+          forwardAuthToken: true
+      - name: vendordocs-uaa
+      - name: vendordocs-html5-repo-runtime
+      - name: vendordocs-destination-service
+
+resources:
+  - name: vendordocs-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+
+  - name: vendordocs-uaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: vendor-docs-${org}-${space}
+        tenant-mode: dedicated
+
+  - name: vendordocs-html5-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+
+  - name: vendordocs-html5-repo-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
+
+  - name: vendordocs-destination-service
+    type: org.cloudfoundry.managed-service
+    requires:
+      - name: srv-api
+    parameters:
+      service: destination
+      service-plan: lite
+      config:
+        HTML5Runtime_enabled: true
+        version: 1.0.0
+        init_data:
+          instance:
+            existing_destinations_policy: update
+            destinations:
+              - Name: srv-api
+                Description: Vendor Document Collection CAP backend
+                URL: ~{srv-api/srv-url}
+                Type: HTTP
+                ProxyType: Internet
+                Authentication: NoAuthentication
+                HTML5.ForwardAuthToken: true
+                HTML5.DynamicDestination: true

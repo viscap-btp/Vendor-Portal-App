@@ -1,0 +1,15 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <ActionSheet id="docActions" placement="Auto" showCancelButton="true">
+    <buttons>
+      <Button text="{i18n>viewFile}" icon="sap-icon://show" press=".onActView" visible="{act>/hasFile}"/>
+      <Button text="{i18n>downloadFile}" icon="sap-icon://download" press=".onActDownload" visible="{act>/hasFile}"/>
+      <Button text="{= ${act>/hasFile} ? ${i18n>editOrReplace} : ${i18n>editOrUpload} }" icon="sap-icon://edit" press=".onActEdit"
+        visible="{app>/isAdmin}"/>
+      <Button text="{i18n>approve}" icon="sap-icon://accept" press=".onActApprove"
+        visible="{= ${app>/isAdmin} &amp;&amp; ${act>/hasFile} &amp;&amp; ${act>/status} !== 'Approved' }"/>
+      <Button text="{i18n>reject}" icon="sap-icon://decline" press=".onActReject"
+        visible="{= ${app>/isAdmin} &amp;&amp; ${act>/hasFile} &amp;&amp; ${act>/status} !== 'Rejected' }"/>
+      <Button text="{i18n>delete}" icon="sap-icon://delete" press=".onActDelete" visible="{app>/isAdmin}"/>
+    </buttons>
+  </ActionSheet>
+</core:FragmentDefinition>

@@ -1,0 +1,14 @@
+#
+# SAP BTP destination for the supplier import of the Vendor Document Collection app.
+# Cockpit -> Connectivity -> Destinations -> Import Destination -> choose this file -> enter the password -> Save.
+#
+Name=S4HANA_Business_Partner_Integration_0008
+Description=SAP S/4HANA Cloud - Business Partner, Customer and Supplier Integration (SAP_COM_0008)
+Type=HTTP
+URL=https\://my420128-api.s4hana.cloud.sap
+ProxyType=Internet
+Authentication=BasicAuthentication
+User=VC_BTP_BUILD_COMM_USR_MP
+HTML5.DynamicDestination=true
+WebIDEEnabled=true
+WebIDEUsage=odata_gen

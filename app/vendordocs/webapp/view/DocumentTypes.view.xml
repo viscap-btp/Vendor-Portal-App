@@ -1,0 +1,50 @@
+<mvc:View controllerName="vendordocs.controller.DocumentTypes"
+  xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" displayBlock="true" height="100%">
+  <Page id="docTypesPage" showHeader="false" class="vdPage">
+    <content>
+      <VBox class="vdContent">
+        <VBox class="vdTableCard">
+          <Table id="docTypesTable" contextualWidth="Auto" popinLayout="GridSmall" items="{view>/items}" busy="{view>/busy}" busyIndicatorDelay="300" sticky="ColumnHeaders,HeaderToolbar"
+            noDataText="{i18n>noDocTypes}">
+            <headerToolbar>
+              <OverflowToolbar>
+                <Title text="{view>/title}" level="H2"/>
+                <ToolbarSpacer/>
+                <Button id="addTypeButton" text="{i18n>addDocType}" icon="sap-icon://add" type="Emphasized" press=".onAddType" visible="{app>/isAdmin}"/>
+                <Button icon="sap-icon://refresh" tooltip="{i18n>refresh}" press=".reload"/>
+              </OverflowToolbar>
+            </headerToolbar>
+            <infoToolbar>
+              <OverflowToolbar design="Info" active="false">
+                <Text text="{i18n>docTypesInfo}"/>
+              </OverflowToolbar>
+            </infoToolbar>
+            <columns>
+              <Column><Text text="{i18n>documentType}"/></Column>
+              <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>description}"/></Column>
+              <Column minScreenWidth="Tablet" demandPopin="true" width="8rem"><Text text="{i18n>mandatory}"/></Column>
+              <Column minScreenWidth="Tablet" demandPopin="true" width="9rem"><Text text="{i18n>expiryRequired}"/></Column>
+              <Column minScreenWidth="Tablet" demandPopin="true" width="6rem"><Text text="{i18n>status}"/></Column>
+              <Column hAlign="End" width="6rem" visible="{app>/isAdmin}"><Text text=""/></Column>
+            </columns>
+            <items>
+              <ColumnListItem vAlign="Middle">
+                <cells>
+                  <ObjectIdentifier title="{view>name}" text="{view>code}"/>
+                  <Text text="{view>description}"/>
+                  <ObjectStatus text="{= ${view>mandatory} ? ${i18n>mandatory} : ${i18n>optional} }" state="{= ${view>mandatory} ? 'Information' : 'None' }"/>
+                  <Text text="{path: 'view>expiryRequired', formatter: '.formatter.yesNo'}"/>
+                  <ObjectStatus text="{= ${view>active} ? ${i18n>active} : ${i18n>inactive} }" state="{= ${view>active} ? 'Success' : 'None' }"/>
+                  <HBox justifyContent="End">
+                    <Button icon="sap-icon://edit" type="Transparent" tooltip="{i18n>edit}" press=".onEditType"/>
+                    <Button icon="sap-icon://delete" type="Transparent" tooltip="{i18n>delete}" press=".onDeleteType"/>
+                  </HBox>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </VBox>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

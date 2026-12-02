@@ -1,0 +1,166 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "vendordocs",
+    "type": "application",
+    "i18n": {
+      "bundleUrl": "i18n/i18n.properties",
+      "supportedLocales": [
+        ""
+      ],
+      "fallbackLocale": ""
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "VendorDocuments-manage": {
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          },
+          "semanticObject": "VendorDocuments",
+          "action": "manage",
+          "title": "{{appTitle}}",
+          "info": "{{appDescription}}",
+          "icon": "sap-icon://documents"
+        }
+      }
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "odata/v4/vendor/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "sap-icon://documents"
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "vendordocs.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.f": {},
+        "sap.tnt": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {},
+        "sap.ui.unified": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "vendordocs.i18n.i18n",
+          "supportedLocales": [
+            ""
+          ],
+          "fallbackLocale": ""
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "type": "View",
+        "viewType": "XML",
+        "path": "vendordocs.view",
+        "controlId": "pageContainer",
+        "controlAggregation": "pages",
+        "async": true,
+        "transition": "show"
+      },
+      "routes": [
+        {
+          "name": "dashboard",
+          "pattern": "",
+          "target": "dashboard"
+        },
+        {
+          "name": "vendors",
+          "pattern": "vendors",
+          "target": "vendors"
+        },
+        {
+          "name": "vendorDetail",
+          "pattern": "vendors/{vendorCode}",
+          "target": "vendorDetail"
+        },
+        {
+          "name": "documents",
+          "pattern": "documents:?query:",
+          "target": "documents"
+        },
+        {
+          "name": "docTypes",
+          "pattern": "types",
+          "target": "docTypes"
+        }
+      ],
+      "targets": {
+        "dashboard": {
+          "name": "Dashboard",
+          "id": "dashboard",
+          "level": 1
+        },
+        "vendors": {
+          "name": "Vendors",
+          "id": "vendors",
+          "level": 1
+        },
+        "vendorDetail": {
+          "name": "VendorDetail",
+          "id": "vendorDetail",
+          "level": 2
+        },
+        "documents": {
+          "name": "Documents",
+          "id": "documents",
+          "level": 1
+        },
+        "docTypes": {
+          "name": "DocumentTypes",
+          "id": "docTypes",
+          "level": 1
+        }
+      }
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "vendordocs"
+  }
+}

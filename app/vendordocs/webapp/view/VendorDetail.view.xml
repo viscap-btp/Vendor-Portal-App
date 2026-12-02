@@ -1,0 +1,103 @@
+<mvc:View controllerName="vendordocs.controller.VendorDetail"
+  xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core" displayBlock="true" height="100%">
+  <Page id="vendorDetailPage" title="{i18n>vendor} {view>/vendor/vendorCode}" showNavButton="true" navButtonPress=".onNavBack" class="vdPage"
+    busy="{view>/busy}" busyIndicatorDelay="300">
+    <headerContent>
+      <Button id="editVendorButton" text="{i18n>edit}" icon="sap-icon://edit" press=".onEditVendor" visible="{app>/isAdmin}"/>
+      <Button id="deleteVendorButton" text="{i18n>delete}" icon="sap-icon://delete" press=".onDeleteVendor" visible="{app>/isAdmin}"/>
+    </headerContent>
+    <content>
+      <VBox class="vdContent" visible="{= !!${view>/vendor/vendorCode} }">
+
+        <!-- vendor data -->
+        <VBox class="vdVendorHead">
+          <HBox alignItems="Center" wrap="Wrap">
+            <Text text="{view>/vendor/name}" class="vdVendorName sapUiSmallMarginEnd"/>
+            <ObjectStatus text="{= ${view>/vendor/status} === 'Active' ? ${i18n>active} : ${i18n>inactive} }" inverted="true"
+              state="{path: 'view>/vendor/status', formatter: '.formatter.vendorStatusState'}" class="sapUiTinyMarginEnd"/>
+            <ObjectStatus text="{path: 'view>/vendor/source', formatter: '.formatter.sourceText'}" inverted="true" state="Information"/>
+          </HBox>
+          <HBox renderType="Bare" class="vdFacts">
+            <VBox class="vdFact"><Text text="{i18n>vendorCode}" class="vdFactLabel"/><Text text="{view>/vendor/vendorCode}"/></VBox>
+            <VBox class="vdFact"><Text text="{i18n>gstin}" class="vdFactLabel"/><Text text="{= ${view>/vendor/gstin} || '–' }"/></VBox>
+            <VBox class="vdFact"><Text text="{i18n>pan}" class="vdFactLabel"/><Text text="{= ${view>/vendor/pan} || '–' }"/></VBox>
+            <VBox class="vdFact"><Text text="{i18n>address}" class="vdFactLabel"/><Text text="{= ${view>/address} || '–' }"/></VBox>
+            <VBox class="vdFact"><Text text="{i18n>contactPerson}" class="vdFactLabel"/><Text text="{= ${view>/vendor/contactPerson} || '–' }"/></VBox>
+            <VBox class="vdFact"><Text text="{i18n>email}" class="vdFactLabel"/><Text text="{= ${view>/vendor/email} || '–' }"/></VBox>
+            <VBox class="vdFact"><Text text="{i18n>phone}" class="vdFactLabel"/><Text text="{= ${view>/vendor/phone} || '–' }"/></VBox>
+            <VBox class="vdFact">
+              <Text text="{i18n>mandatoryDocuments}" class="vdFactLabel"/>
+              <ProgressIndicator width="11rem" displayOnly="true"
+                percentValue="{parts: ['view>/vendor/mandatoryDone', 'view>/vendor/mandatoryTotal'], formatter: '.formatter.compliancePercent'}"
+                displayValue="{parts: ['view>/vendor/mandatoryDone', 'view>/vendor/mandatoryTotal'], formatter: '.formatter.complianceText'}"
+                state="{parts: ['view>/vendor/mandatoryDone', 'view>/vendor/mandatoryTotal'], formatter: '.formatter.complianceState'}"/>
+            </VBox>
+          </HBox>
+        </VBox>
+
+        <!-- what has to be collected -->
+        <Title text="{i18n>checklistTitle}" level="H3" class="vdSectionTitle"/>
+        <HBox id="checklist" wrap="Wrap" class="vdChecklist" items="{view>/checklist}">
+          <VBox class="vdCheck">
+            <customData>
+              <core:CustomData key="state" value="{view>state}" writeToDom="true"/>
+            </customData>
+            <Text text="{view>name}" class="vdCheckName"/>
+            <Text text="{= ${view>mandatory} ? ${i18n>mandatory} : ${i18n>optional} }" class="vdCheckTag"/>
+            <HBox justifyContent="SpaceBetween" alignItems="Center">
+              <ObjectStatus text="{view>text}" state="{view>state}" icon="{view>icon}"/>
+              <Button text="{view>actionText}" icon="sap-icon://upload" type="Transparent" press=".onChecklistAction"
+                visible="{= ${app>/isAdmin} &amp;&amp; ${view>needsAction} }"/>
+            </HBox>
+          </VBox>
+        </HBox>
+
+        <!-- collected documents -->
+        <VBox class="vdTableCard">
+          <Table id="vendorDocumentsTable" contextualWidth="Auto" popinLayout="GridSmall" items="{view>/documents}" noDataText="{i18n>noDocumentsForVendor}">
+            <headerToolbar>
+              <OverflowToolbar>
+                <Title text="{view>/documentsTitle}" level="H3"/>
+                <ToolbarSpacer/>
+                <Button id="addDocumentButton" text="{i18n>addDocument}" icon="sap-icon://add" type="Emphasized" press=".onAddDocument" visible="{app>/isAdmin}"/>
+                <Button icon="sap-icon://refresh" tooltip="{i18n>refresh}" press=".reload"/>
+              </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+              <Column><Text text="{i18n>document}"/></Column>
+              <Column><Text text="{i18n>file}"/></Column>
+              <Column minScreenWidth="Desktop" demandPopin="true" width="8rem"><Text text="{i18n>issueDate}"/></Column>
+              <Column minScreenWidth="Tablet" demandPopin="true" width="13rem"><Text text="{i18n>expiryDate}"/></Column>
+              <Column minScreenWidth="Tablet" demandPopin="true" width="15rem"><Text text="{i18n>status}"/></Column>
+              <Column hAlign="End" width="3.5rem"><Text text=""/></Column>
+            </columns>
+            <items>
+              <ColumnListItem vAlign="Middle">
+                <cells>
+                  <ObjectIdentifier title="{view>docTypeName}" text="{view>documentNumber}"/>
+                  <VBox>
+                    <Link text="{view>fileName}" press=".onFilePress" visible="{= !!${view>fileName} }" wrapping="true"/>
+                    <Text text="{path: 'view>fileSize', formatter: '.formatter.fileSize'}" class="vdMuted" visible="{= !!${view>fileName} }"/>
+                    <Text text="{i18n>noFileYet}" class="vdMuted" visible="{= !${view>fileName} }"/>
+                  </VBox>
+                  <Text text="{path: 'view>issueDate', formatter: '.formatter.date'}"/>
+                  <ObjectStatus
+                    text="{parts: ['view>expiryDate', 'view>daysToExpiry'], formatter: '.formatter.expiryText'}"
+                    state="{parts: ['view>expiryDate', 'view>daysToExpiry'], formatter: '.formatter.expiryState'}"/>
+                  <VBox>
+                    <ObjectStatus text="{path: 'view>status', formatter: '.formatter.statusText'}"
+                      state="{path: 'view>status', formatter: '.formatter.statusState'}"
+                      icon="{path: 'view>status', formatter: '.formatter.statusIcon'}"/>
+                    <Text text="{view>reviewRemarks}" class="vdMuted" visible="{= !!${view>reviewRemarks} }"/>
+                  </VBox>
+                  <Button icon="sap-icon://overflow" type="Transparent" tooltip="{i18n>actions}" press=".onDocActions"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </VBox>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

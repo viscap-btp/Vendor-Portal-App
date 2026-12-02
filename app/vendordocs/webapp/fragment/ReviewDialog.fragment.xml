@@ -1,0 +1,18 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog id="reviewDialog" title="{rv>/title}" contentWidth="30rem" draggable="true" busy="{rv>/busy}" busyIndicatorDelay="0">
+    <content>
+      <VBox class="sapUiSmallMargin">
+        <Text text="{rv>/intro}" class="sapUiSmallMarginBottom"/>
+        <Label text="{= ${rv>/required} ? ${i18n>rejectReason} : ${i18n>reviewRemarks} }" required="{rv>/required}" labelFor="reviewRemarks"/>
+        <TextArea id="reviewRemarks" value="{rv>/remarks}" rows="3" maxLength="500" width="100%"
+          valueState="{rv>/state}" valueStateText="{i18n>errRejectReason}"/>
+      </VBox>
+    </content>
+    <beginButton>
+      <Button id="reviewConfirmButton" text="{rv>/buttonText}" type="{rv>/buttonType}" press=".onReviewConfirm"/>
+    </beginButton>
+    <endButton>
+      <Button text="{i18n>cancel}" press=".onReviewCancel"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

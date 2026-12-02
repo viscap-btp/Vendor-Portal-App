@@ -1,0 +1,53 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout">
+  <Dialog id="vendorDialog" title="{dlg>/title}" contentWidth="38rem" draggable="true" busy="{dlg>/busy}" busyIndicatorDelay="0">
+    <content>
+      <f:SimpleForm editable="true" layout="ResponsiveGridLayout"
+        labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false"
+        emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0"
+        columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+        <core:Title text="{i18n>generalData}"/>
+        <Label text="{i18n>vendorCode}" required="true"/>
+        <Input id="vendorCodeInput" value="{dlg>/data/vendorCode}" maxLength="10" editable="{= !${dlg>/isEdit} }"
+          valueState="{= ${dlg>/state/vendorCode} ? 'Error' : 'None' }" valueStateText="{dlg>/state/vendorCode}"/>
+        <Label text="{i18n>vendorName}" required="true"/>
+        <Input id="vendorNameInput" value="{dlg>/data/name}" maxLength="160"
+          valueState="{= ${dlg>/state/name} ? 'Error' : 'None' }" valueStateText="{dlg>/state/name}"/>
+        <Label text="{i18n>gstin}"/>
+        <Input value="{dlg>/data/gstin}" maxLength="15" placeholder="24AABCS1429B1Z5"
+          valueState="{= ${dlg>/state/gstin} ? 'Error' : 'None' }" valueStateText="{dlg>/state/gstin}"/>
+        <Label text="{i18n>pan}"/>
+        <Input value="{dlg>/data/pan}" maxLength="10" placeholder="AABCS1429B"
+          valueState="{= ${dlg>/state/pan} ? 'Error' : 'None' }" valueStateText="{dlg>/state/pan}"/>
+        <Label text="{i18n>active}"/>
+        <Switch state="{dlg>/active}" customTextOn="{i18n>yes}" customTextOff="{i18n>no}"/>
+
+        <core:Title text="{i18n>addressAndContact}"/>
+        <Label text="{i18n>street}"/>
+        <Input value="{dlg>/data/street}" maxLength="120"/>
+        <Label text="{i18n>postalCodeCity}"/>
+        <Input value="{dlg>/data/postalCode}" maxLength="10">
+          <layoutData><l:GridData span="XL3 L3 M3 S4"/></layoutData>
+        </Input>
+        <Input value="{dlg>/data/city}" maxLength="60"/>
+        <Label text="{i18n>regionCountry}"/>
+        <Input value="{dlg>/data/region}" maxLength="40"/>
+        <Input value="{dlg>/data/country}" maxLength="3">
+          <layoutData><l:GridData span="XL3 L3 M3 S4"/></layoutData>
+        </Input>
+        <Label text="{i18n>contactPerson}"/>
+        <Input value="{dlg>/data/contactPerson}" maxLength="100"/>
+        <Label text="{i18n>email}"/>
+        <Input value="{dlg>/data/email}" type="Email" maxLength="241"
+          valueState="{= ${dlg>/state/email} ? 'Error' : 'None' }" valueStateText="{dlg>/state/email}"/>
+        <Label text="{i18n>phone}"/>
+        <Input value="{dlg>/data/phone}" type="Tel" maxLength="30"/>
+      </f:SimpleForm>
+    </content>
+    <beginButton>
+      <Button id="vendorSaveButton" text="{i18n>save}" type="Emphasized" press=".onVendorSave"/>
+    </beginButton>
+    <endButton>
+      <Button text="{i18n>cancel}" press=".onVendorCancel"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

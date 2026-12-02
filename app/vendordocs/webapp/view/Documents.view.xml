@@ -1,0 +1,66 @@
+<mvc:View controllerName="vendordocs.controller.Documents"
+  xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core" displayBlock="true" height="100%">
+  <Page id="documentsPage" showHeader="false" class="vdPage">
+    <content>
+      <VBox class="vdContent">
+        <VBox class="vdTableCard">
+          <Table id="documentsTable" contextualWidth="Auto" popinLayout="GridSmall" items="{view>/items}" busy="{view>/busy}" busyIndicatorDelay="300" sticky="ColumnHeaders,HeaderToolbar"
+            noDataText="{i18n>noDocuments}" growing="true" growingThreshold="50" growingScrollToLoad="true">
+            <headerToolbar>
+              <OverflowToolbar>
+                <Title text="{view>/title}" level="H2"/>
+                <ToolbarSpacer/>
+                <SearchField id="documentSearch" width="15rem" placeholder="{i18n>searchDocuments}" value="{view>/search}" search=".onSearch" liveChange=".onLiveSearch"/>
+                <Select id="documentStatusFilter" selectedKey="{view>/status}" change=".onFilterChange" tooltip="{i18n>status}">
+                  <core:Item key="" text="{i18n>allStatuses}"/>
+                  <core:Item key="Pending" text="{i18n>statusPending}"/>
+                  <core:Item key="Submitted" text="{i18n>statusSubmitted}"/>
+                  <core:Item key="Approved" text="{i18n>statusApproved}"/>
+                  <core:Item key="Rejected" text="{i18n>statusRejected}"/>
+                  <core:Item key="Expiring" text="{i18n>filterExpiring}"/>
+                  <core:Item key="Expired" text="{i18n>filterExpired}"/>
+                </Select>
+                <Select id="documentTypeFilter" items="{view>/types}" selectedKey="{view>/type}" change=".onFilterChange" tooltip="{i18n>documentType}">
+                  <core:Item key="{view>code}" text="{view>name}"/>
+                </Select>
+                <Button id="addDocumentGlobalButton" text="{i18n>addDocument}" icon="sap-icon://add" type="Emphasized" press=".onAddDocument" visible="{app>/isAdmin}"/>
+                <Button icon="sap-icon://refresh" tooltip="{i18n>refresh}" press=".reload"/>
+              </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+              <Column><Text text="{i18n>vendor}"/></Column>
+              <Column><Text text="{i18n>document}"/></Column>
+              <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>file}"/></Column>
+              <Column minScreenWidth="Desktop" demandPopin="true" width="13rem"><Text text="{i18n>expiryDate}"/></Column>
+              <Column minScreenWidth="Tablet" demandPopin="true" width="14rem"><Text text="{i18n>status}"/></Column>
+              <Column hAlign="End" width="3.5rem"><Text text=""/></Column>
+            </columns>
+            <items>
+              <ColumnListItem vAlign="Middle">
+                <cells>
+                  <ObjectIdentifier title="{view>vendorName}" text="{view>vendor_vendorCode}" titleActive="true" titlePress=".onVendorPress"/>
+                  <ObjectIdentifier title="{view>docTypeName}" text="{view>documentNumber}"/>
+                  <VBox>
+                    <Link text="{view>fileName}" press=".onFilePress" visible="{= !!${view>fileName} }" wrapping="true"/>
+                    <Text text="{path: 'view>fileSize', formatter: '.formatter.fileSize'}" class="vdMuted" visible="{= !!${view>fileName} }"/>
+                    <Text text="{i18n>noFileYet}" class="vdMuted" visible="{= !${view>fileName} }"/>
+                  </VBox>
+                  <ObjectStatus
+                    text="{parts: ['view>expiryDate', 'view>daysToExpiry'], formatter: '.formatter.expiryText'}"
+                    state="{parts: ['view>expiryDate', 'view>daysToExpiry'], formatter: '.formatter.expiryState'}"/>
+                  <VBox>
+                    <ObjectStatus text="{path: 'view>status', formatter: '.formatter.statusText'}"
+                      state="{path: 'view>status', formatter: '.formatter.statusState'}"
+                      icon="{path: 'view>status', formatter: '.formatter.statusIcon'}"/>
+                    <Text text="{view>reviewRemarks}" class="vdMuted" visible="{= !!${view>reviewRemarks} }"/>
+                  </VBox>
+                  <Button icon="sap-icon://overflow" type="Transparent" tooltip="{i18n>actions}" press=".onDocActions"/>
+                </cells>
+              </ColumnListItem>
+            </items>
+          </Table>
+        </VBox>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

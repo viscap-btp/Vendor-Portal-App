@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2f9be6">
+  <title>Vendor Document Collection</title>
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+
+  <!-- SAPUI5 1.120 (long-term maintenance) from the SAPUI5 CDN -->
+  <script id="sap-ui-bootstrap"
+    src="https://ui5.sap.com/1.120.51/resources/sap-ui-core.js"
+    data-sap-ui-theme="sap_horizon"
+    data-sap-ui-libs="sap.m,sap.f,sap.tnt,sap.ui.layout,sap.ui.unified"
+    data-sap-ui-resourceroots='{"vendordocs": "./"}'
+    data-sap-ui-oninit="module:sap/ui/core/ComponentSupport"
+    data-sap-ui-compatversion="edge"
+    data-sap-ui-async="true">
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .sapUiComponentContainer, .sapUiComponentContainer > div { height: 100%; }
+    #splash { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; font-family: Arial, sans-serif; color: #32363a; background: #f5f9fd; }
+  </style>
+</head>
+<body class="sapUiBody" id="content">
+  <div id="splash">Loading Vendor Document Collection…</div>
+  <div data-sap-ui-component data-name="vendordocs" data-id="container" data-settings='{"id":"vendordocs"}' style="height:100%"></div>
+  <script>
+    window.addEventListener("error", function () {
+      var s = document.getElementById("splash");
+      if (s && !window.sap) { s.textContent = "SAPUI5 could not be loaded. Please check the network connection and reload."; }
+    }, true);
+  </script>
+</body>
+</html>

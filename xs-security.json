@@ -1,0 +1,20 @@
+{
+  "xsappname": "vendor-docs",
+  "tenant-mode": "dedicated",
+  "description": "Vendor Document Collection roles",
+  "scopes": [
+    { "name": "$XSAPPNAME.Admin", "description": "Maintain vendors, document types and documents, upload files, approve or reject, import from S/4HANA" },
+    { "name": "$XSAPPNAME.Viewer", "description": "Display vendors and documents, view and download files" }
+  ],
+  "role-templates": [
+    { "name": "Admin", "description": "Full access", "scope-references": ["$XSAPPNAME.Admin", "$XSAPPNAME.Viewer"] },
+    { "name": "Viewer", "description": "Display only", "scope-references": ["$XSAPPNAME.Viewer"] }
+  ],
+  "role-collections": [
+    { "name": "VendorDocs_Administrator", "description": "Vendor Document Collection - full access", "role-template-references": ["$XSAPPNAME.Admin"] },
+    { "name": "VendorDocs_Viewer", "description": "Vendor Document Collection - display only", "role-template-references": ["$XSAPPNAME.Viewer"] }
+  ],
+  "oauth2-configuration": {
+    "redirect-uris": ["https://*.hana.ondemand.com/**", "https://*.applicationstudio.cloud.sap/**"]
+  }
+}

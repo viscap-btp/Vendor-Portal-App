@@ -1,0 +1,32 @@
+<mvc:View controllerName="vendordocs.controller.App"
+  xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:tnt="sap.tnt" xmlns:core="sap.ui.core" displayBlock="true" height="100%">
+  <tnt:ToolPage id="toolPage" sideExpanded="true">
+    <tnt:header>
+      <tnt:ToolHeader>
+        <Button icon="sap-icon://menu2" type="Transparent" press=".onSideToggle" tooltip="{i18n>menu}">
+          <layoutData><OverflowToolbarLayoutData priority="NeverOverflow"/></layoutData>
+        </Button>
+        <Image src="img/icon.svg" width="1.75rem" height="1.75rem" decorative="true"/>
+        <Title text="{i18n>appTitle}" level="H1" wrapping="false"/>
+        <ToolbarSpacer/>
+        <ObjectStatus text="{= ${app>/isAdmin} ? ${i18n>roleAdmin} : ${i18n>roleViewer} }" state="Information" inverted="true"
+          visible="{= !!${app>/user} }"/>
+        <core:Icon src="sap-icon://person-placeholder" decorative="true" visible="{= !!${app>/user} }"/>
+        <Text text="{app>/user}" wrapping="false" visible="{= !${device>/system/phone} }"/>
+      </tnt:ToolHeader>
+    </tnt:header>
+    <tnt:sideContent>
+      <tnt:SideNavigation id="sideNav" itemSelect=".onItemSelect" selectedKey="dashboard">
+        <tnt:NavigationList>
+          <tnt:NavigationListItem text="{i18n>navDashboard}" icon="sap-icon://bbyd-dashboard" key="dashboard"/>
+          <tnt:NavigationListItem text="{i18n>navVendors}" icon="sap-icon://supplier" key="vendors"/>
+          <tnt:NavigationListItem text="{i18n>navDocuments}" icon="sap-icon://documents" key="documents"/>
+          <tnt:NavigationListItem text="{i18n>navDocTypes}" icon="sap-icon://multiselect-all" key="docTypes"/>
+        </tnt:NavigationList>
+      </tnt:SideNavigation>
+    </tnt:sideContent>
+    <tnt:mainContents>
+      <NavContainer id="pageContainer"/>
+    </tnt:mainContents>
+  </tnt:ToolPage>
+</mvc:View>

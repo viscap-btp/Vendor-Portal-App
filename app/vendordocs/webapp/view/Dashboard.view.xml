@@ -1,0 +1,108 @@
+<mvc:View controllerName="vendordocs.controller.Dashboard"
+  xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core" displayBlock="true" height="100%">
+  <Page id="dashboardPage" showHeader="false" class="vdPage" busy="{view>/busy}" busyIndicatorDelay="300">
+    <content>
+      <VBox class="vdContent">
+
+        <HBox class="vdHero" justifyContent="SpaceBetween" alignItems="Center" wrap="Wrap">
+          <VBox>
+            <Text text="{i18n>dashboardTitle}" class="vdHeroTitle"/>
+            <Text text="{i18n>dashboardText}" class="vdHeroText"/>
+          </VBox>
+          <HBox alignItems="Center">
+            <Button text="{i18n>addVendor}" icon="sap-icon://add" type="Emphasized" press=".onAddVendor" visible="false" class="sapUiTinyMarginEnd"/>
+            <Button icon="sap-icon://refresh" tooltip="{i18n>refresh}" press=".reload"/>
+          </HBox>
+        </HBox>
+
+        <HBox wrap="Wrap" class="vdTiles">
+          <GenericTile id="tileVendors" header="{i18n>kpiVendors}" subheader="{view>/sub/vendors}" press=".onTileVendors" class="vdTile">
+            <TileContent>
+              <NumericContent value="{view>/data/vendors/active}" icon="sap-icon://supplier" withMargin="false"/>
+            </TileContent>
+          </GenericTile>
+          <GenericTile id="tileCompliant" header="{i18n>kpiCompliant}" subheader="{view>/sub/compliant}" press=".onTileVendors" class="vdTile">
+            <TileContent>
+              <NumericContent value="{view>/data/vendors/complete}" valueColor="Good" icon="sap-icon://sys-enter-2" withMargin="false"/>
+            </TileContent>
+          </GenericTile>
+          <GenericTile id="tileReview" header="{i18n>kpiReview}" subheader="{i18n>kpiReviewSub}" press=".onTileReview" class="vdTile">
+            <TileContent>
+              <NumericContent value="{view>/data/documents/pendingReview}" icon="sap-icon://pending" withMargin="false"
+                valueColor="{= ${view>/data/documents/pendingReview} > 0 ? 'Critical' : 'Good' }"/>
+            </TileContent>
+          </GenericTile>
+          <GenericTile id="tileExpiring" header="{i18n>kpiExpiring}" subheader="{view>/sub/expiring}" press=".onTileExpiring" class="vdTile">
+            <TileContent>
+              <NumericContent value="{view>/data/documents/expiringSoon}" icon="sap-icon://date-time" withMargin="false"
+                valueColor="{= ${view>/data/documents/expiringSoon} > 0 ? 'Critical' : 'Good' }"/>
+            </TileContent>
+          </GenericTile>
+          <GenericTile id="tileExpired" header="{i18n>kpiExpired}" subheader="{i18n>kpiExpiredSub}" press=".onTileExpired" class="vdTile">
+            <TileContent>
+              <NumericContent value="{view>/data/documents/expired}" icon="sap-icon://alert" withMargin="false"
+                valueColor="{= ${view>/data/documents/expired} > 0 ? 'Error' : 'Good' }"/>
+            </TileContent>
+          </GenericTile>
+        </HBox>
+
+        <HBox renderType="Bare" class="vdGrid vdGrid3">
+          <VBox class="vdCard">
+            <Text text="{i18n>chartStatus}" class="vdCardTitle"/>
+            <core:HTML id="chartStatus" content="{view>/charts/status}" preferDOM="false"/>
+          </VBox>
+          <VBox class="vdCard">
+            <Text text="{i18n>chartCompliance}" class="vdCardTitle"/>
+            <core:HTML id="chartCompliance" content="{view>/charts/compliance}" preferDOM="false"/>
+          </VBox>
+          <VBox class="vdCard">
+            <Text text="{i18n>chartTypes}" class="vdCardTitle"/>
+            <core:HTML id="chartTypes" content="{view>/charts/types}" preferDOM="false"/>
+          </VBox>
+        </HBox>
+
+        <HBox renderType="Bare" class="vdGrid vdGrid2">
+          <VBox class="vdCard">
+            <Text text="{view>/sub/expiryTitle}" class="vdCardTitle"/>
+            <Table id="expiringTable" contextualWidth="Auto" popinLayout="GridSmall" items="{view>/data/expiring}" noDataText="{i18n>noExpiring}">
+              <columns>
+                <Column><Text text="{i18n>vendor}"/></Column>
+                <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>documentType}"/></Column>
+                <Column hAlign="End"><Text text="{i18n>expiryDate}"/></Column>
+              </columns>
+              <items>
+                <ColumnListItem type="Navigation" press=".onVendorRowPress">
+                  <cells>
+                    <ObjectIdentifier title="{view>vendorName}" text="{view>vendorCode}"/>
+                    <Text text="{view>docTypeName}"/>
+                    <ObjectStatus title="{path: 'view>expiryDate', formatter: '.formatter.date'}"
+                      text="{path: 'view>days', formatter: '.formatter.daysText'}"
+                      state="{path: 'view>days', formatter: '.formatter.daysState'}"/>
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </VBox>
+          <VBox class="vdCard">
+            <Text text="{i18n>missingTitle}" class="vdCardTitle"/>
+            <Table id="missingTable" contextualWidth="Auto" popinLayout="GridSmall" items="{view>/data/missing}" noDataText="{i18n>noMissing}">
+              <columns>
+                <Column><Text text="{i18n>vendor}"/></Column>
+                <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>missingDocuments}"/></Column>
+              </columns>
+              <items>
+                <ColumnListItem type="Navigation" press=".onVendorRowPress">
+                  <cells>
+                    <ObjectIdentifier title="{view>vendorName}" text="{view>vendorCode}"/>
+                    <Text text="{view>missing}"/>
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </VBox>
+        </HBox>
+
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>
